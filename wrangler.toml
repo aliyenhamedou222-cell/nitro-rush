@@ -1,0 +1,22 @@
+# Nitro Rush — Cloudflare Worker (game + friends relay + anonymous counters)
+# Before deploying: node scripts/build-game-data.mjs
+# Then: npx wrangler deploy
+name = "nitro-rush"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[[durable_objects.bindings]]
+name = "STATS"
+class_name = "Stats"
+
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "Room"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Stats"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["Room"]
